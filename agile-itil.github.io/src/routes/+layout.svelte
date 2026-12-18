@@ -27,9 +27,14 @@
    * prefix filter, so the two stay in sync without a duplicated name list.
    * Without this, the picker would offer a theme with no stylesheet behind
    * it to load.
+   *
+   * One exception, by maintainer request and also matched in that script: the
+   * NHS Wales DHCW themes (light and dark).
    */
-  const GENERIC_THEMES = DEFAULT_THEMES.filter(
-    (slug) => !slug.startsWith('united-kingdom-') && !slug.startsWith('united-states-')
+  const SITE_THEMES = DEFAULT_THEMES.filter(
+    (slug) =>
+      slug.startsWith('united-kingdom-national-health-service-wales-dhcw-') ||
+      (!slug.startsWith('united-kingdom-') && !slug.startsWith('united-states-'))
   );
 
   let { children } = $props();
@@ -233,7 +238,7 @@
       linkProps={{ navigate: searchNavigate }}
       searchProps={{ navigate: searchNavigate }}
       themesUrl="/assets/themes/"
-      themes={browser ? GENERIC_THEMES : []}
+      themes={browser ? SITE_THEMES : []}
       themeProps={{
         defaultValue: 'light',
         detectFromSystem: true,

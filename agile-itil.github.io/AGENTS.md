@@ -10,7 +10,7 @@ Guidance for AI agents working in `agile-itil.github.io/`. The governing specifi
 - **Prerendered, always.** `src/routes/+layout.ts` sets `prerender = true`. Every route must be prerenderable; a new dynamic route needs an `entries()` export.
 - **Content stays server-side.** Anything reading `src/content/` lives in `src/lib/server/`.
 - **Lily components are headless.** They carry class names and no styles. Put all styling in `static/assets/style.css`, never in a component `<style>` block.
-- **Lily packages come from npm.** Theme CSS comes from `@lilydesignsystem/themes` via `scripts/sync-themes.sh` (run by `postinstall`), generic default themes only; `static/assets/themes/` is gitignored and generated.
+- **Lily packages come from npm.** Theme CSS comes from `@lilydesignsystem/themes` via `scripts/sync-themes.sh` (run by `postinstall`), generic default themes plus the two NHS Wales DHCW themes only (the same filter is in `src/routes/+layout.svelte`; keep them in step); `static/assets/themes/` is gitignored and generated.
 - **UI strings** come from Sveltia I18n: add a key to `src/lib/locales/en-001.json` and use `_('key')` from `#lib/i18n.js`. Never hard-code visible English in a component.
 - **`src/lib/locales.ts` must stay a plain module** (no `import.meta.glob`), because `src/params.ts` loads it in Node.
 - **Sveltia keeps the active locale in a singleton.** That is safe here because pages are prerendered one at a time at build time and the app runs only in the browser. Do not add a runtime server.
@@ -29,5 +29,5 @@ Then serve `build/` as plain static files (`cd build && python3 -m http.server 4
 - **Wide tables** are wrapped in a scrolling `.prose-scroll` region by `markdown.ts`. Do not remove it to "fix" a table.
 - **Bare URLs** in references need `.prose a { overflow-wrap: anywhere }`.
 - **`LocalePicker`'s `onChange` fires once on mount.** `+layout.svelte` ignores the first call (`readyToNavigate`). Removing that guard makes every load redirect.
-- **Keep `@lilydesignsystem/themes` in step with the picker packages.** After a picker-bar upgrade, check `grep -c search-picker static/assets/themes/light.css` is non-zero and rerun `./scripts/sync-themes.sh`.
+- **Keep `@lilydesignsystem/themes` in step with the picker packages.** After a picker-bar upgrade, check `grep -c search-picker static/assets/themes/light.css` is non-zero and rerun `./scripts/sync-themes.sh` (`pnpm update` does not run `postinstall`). Then open every picker at 1440px and 390px: a popup one row high means a theme `max-height` is fighting the positioning in `static/assets/picker-popup.js` or `style.css`.
 - **Search** is per locale: `scripts/build-search-index.mjs` writes `build/search-index/<locale>.json`; see `spec/search/index.md`.

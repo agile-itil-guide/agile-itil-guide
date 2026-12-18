@@ -127,7 +127,7 @@ Live checklist. Update in the same commit as the work it tracks. Governed by `sp
 
 - [x] Scaffold SvelteKit 3 + Svelte 5 + adapter-static + TypeScript with pnpm (`package.json` with `packageManager`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `vite.config.ts`, `tsconfig.json`)
 - [x] Install `@lilydesignsystem/svelte-headless`, `@lilydesignsystem/svelte-picker-bar`, `@lilydesignsystem/themes` (check current versions on npmjs.com)
-- [x] `scripts/sync-themes.sh` (postinstall; generic default themes only)
+- [x] `scripts/sync-themes.sh` (postinstall; generic default themes plus NHS Wales DHCW light and dark)
 - [x] Confirm and install the Sveltia i18n package; `src/lib/locales/en-001.json` UI strings
 - [x] `scripts/sync-content.sh` (copies locales, glossary, index, skills, topics.tsv, llms files from the monorepo)
 - [x] `src/lib/book.ts` (parts, locales) reading `spec/topics.tsv`; `src/lib/server/book.ts`; `src/lib/markdown.ts`

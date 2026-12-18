@@ -14,9 +14,14 @@
 # USWDS) are deliberately excluded: this book is not any of those
 # institutions, and shipping their themes would imply an affiliation that
 # does not exist. Every excluded slug starts with `united-kingdom-` or
-# `united-states-` (see the package's own index.md for the full 45-theme
+# `united-states-` (see the package's own index.md for the full theme
 # list), so the filter below is a prefix check, not a hardcoded exclusion
 # list that could silently drift from what the package actually ships.
+#
+# One exception, by maintainer request: the NHS Wales DHCW themes (light and
+# dark), whose slugs start with `united-kingdom-national-health-service-wales-dhcw-`.
+# `src/routes/+layout.svelte` applies the same rule to the picker's list; keep
+# the two in step.
 #
 # Usage:
 #   ./scripts/sync-themes.sh
@@ -43,6 +48,7 @@ skipped=0
 for theme_file in "$source_dir"/*.css; do
     name=$(basename "$theme_file")
     case "$name" in
+        united-kingdom-national-health-service-wales-dhcw-*) ;;
         united-kingdom-*|united-states-*)
             skipped=$((skipped + 1))
             continue
@@ -52,4 +58,4 @@ for theme_file in "$source_dir"/*.css; do
     total=$((total + 1))
 done
 
-echo "Synced $total generic themes to static/assets/themes/ (skipped $skipped institution-specific themes) from @lilydesignsystem/themes"
+echo "Synced $total themes to static/assets/themes/ (skipped $skipped institution-specific themes) from @lilydesignsystem/themes"

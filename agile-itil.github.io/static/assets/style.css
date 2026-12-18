@@ -868,6 +868,9 @@ body {
         position-area: none;
         width: auto;
         max-width: none;
+        /* The theme's cap is a percentage of its position-area; here it would
+           resolve against the button row and clip the field. */
+        max-height: none;
         margin: 0;
     }
 }
