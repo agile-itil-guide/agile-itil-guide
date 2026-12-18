@@ -10,7 +10,7 @@
 
   const hero = $derived(HERO[data.locale] ?? HERO['en-001']);
   const tiles = $derived(tilesFor(data.locale) ?? []);
-  const translations = LOCALE_SLUGS.filter((code) => code.endsWith('-001') && code in ENDONYMS);
+  const translations = LOCALE_SLUGS.filter((code) => code.endsWith('-001') && code in ENDONYMS).sort();
   const contents = $derived(encodeURI(sectionPath(data.locale, 'contents')));
 </script>
 
